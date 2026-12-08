@@ -76,3 +76,13 @@ Wird die Seite von einer Internet-Adresse (z. B. Netlify) statt vom Fernseher ge
 - **Versionsnummer:** `versionCode` zählt bei jedem GitHub-Bau automatisch hoch (Nummer des Laufs). So erkennt Android jede neue APK als Update.
 - **Signatur:** `app/debug.keystore` ist ein fester Schlüssel. Dadurch lässt sich die App ohne Deinstallation überschreiben. Der Schlüssel liegt öffentlich im Repository. Für eine Hobby-App zum Selbst-Installieren ist das in Ordnung. Für den Store wäre ein geheimer Schlüssel nötig.
 - **Wichtig:** Den Schlüssel nicht austauschen. Sonst lässt sich die alte App nicht mehr überschreiben und muss einmal deinstalliert werden.
+
+## 🧪 Testen in Claude (Artifact)
+
+Zum schnellen Ausprobieren im Browser gibt es dieselbe Seite als Claude-Artifact. `tools/make_artifact.py` erzeugt sie aus der App-Seite:
+
+```
+python3 tools/make_artifact.py app/src/main/assets/index.html artifact.html
+```
+
+Die Quelle der Wahrheit ist immer `app/src/main/assets/index.html`. Die Artifact-Variante unterscheidet sich nur in drei Stellen (kein Manifest/Service-Worker, Speichern über die Artifact-Schnittstelle). Im Artifact läuft die Verbindung zwischen Handy und Fernseher über ntfy.sh (Tageslimit), in der App im WLAN.
