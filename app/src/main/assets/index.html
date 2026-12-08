@@ -390,21 +390,22 @@ const norm=c=>(c||'').toUpperCase().replace(/[^A-Z0-9]/g,'');
 if(MODE==='tv'){
  const zoom=()=>{document.body.style.zoom=Math.max(1,innerWidth/1300)};zoom();addEventListener('resize',zoom);
  let code=norm(LS.g('bb-tvcode'));if(code.length!==6){const A='ABCDEFGHJKMNPQRSTUVWXYZ23456789';code='';for(let i=0;i<6;i++)code+=A[Math.random()*A.length|0];LS.s('bb-tvcode',code)}
- const bd=document.createElement('div');bd.id='badge';const dock=()=>{const t=$('home').hidden?document.body:$('modes');if(bd.parentNode!==t)t.prepend(bd)};setInterval(dock,300);bd.innerHTML='<span id="bpmb"></span>'+code;bd.tabIndex=0;bd.onkeydown=e=>{if(e.key==='Enter')bd.click()};bd.setAttribute('role','button');bd.onclick=()=>{ov.hidden=false;$('tvok').focus()};dock();const hideUI=()=>{[$('tp'),$('chips')].forEach(e=>{const p=e&&e.closest('.panel');if(p)p.style.display='none'})};hideUI();
+ const bd=document.createElement('div');bd.id='badge';const dock=()=>{const t=$('home').hidden?document.body:$('modes');if(bd.parentNode!==t)t.prepend(bd)};setInterval(dock,300);bd.innerHTML='<span id="bpmb"></span>'+code;bd.tabIndex=0;bd.onkeydown=e=>{if(e.key==='Enter')bd.click()};bd.setAttribute('role','button');bd.onclick=()=>{if(!ready)return;ov.hidden=false;$('tvok').hidden=false;$('tvok').focus()};dock();const hideUI=()=>{[$('tp'),$('chips')].forEach(e=>{const p=e&&e.closest('.panel');if(p)p.style.display='none'})};hideUI();
  setInterval(()=>{if(!playing)return;const r=[...document.querySelectorAll('rect[id^=ph]')].find(x=>x.style.display!=='none');if(!r)return;const b=r.getBoundingClientRect();if(b.top<80||b.bottom>innerHeight-40)r.scrollIntoView({block:'center',behavior:'smooth'})},250);
- const ov=document.createElement('div');ov.id='tvov';ov.innerHTML='<b>'+code+'</b><div id="qr">'+(LOCALNET?'':qrSvg(location.origin+location.pathname+'?m=rc&c='+code))+'</div><button class="play" id="tvok">Start</button><p class="sub">Am Handy den QR-Code scannen oder „Fernbedienung“ wählen und den Code eingeben.</p>';document.body.append(ov);$('tvok').focus();
+ const ov=document.createElement('div');ov.id='tvov';ov.innerHTML='<b>'+code+'</b><div id="qr">'+(LOCALNET?'':qrSvg(location.origin+location.pathname+'?m=rc&c='+code))+'</div><button class="play" id="tvok" hidden>Schließen</button><p class="sub">Am Handy den QR-Code scannen oder „Fernbedienung“ wählen und den Code eingeben.</p>';document.body.append(ov);
  if(LOCALNET)fetch('/ip').then(r=>r.text()).then(ip=>{const u='http://'+ip.trim()+':'+location.port+'/';$('qr').innerHTML=qrSvg(u+'?m=rc&c='+code);const a=document.createElement('p');a.className='sub';a.textContent=u.replace('http://','');$('qr').after(a)}).catch(()=>{});
- let ready=false,last=null,lastBars='',lastRc=0;const unlock=()=>{try{ctx=ctx||new (window.AudioContext||window.webkitAudioContext)();ctx.resume();loadKit()}catch(e){}};
+ let ready=false,genOn=false,last=null,lastBars='',lastRc=0;const unlock=()=>{try{ctx=ctx||new (window.AudioContext||window.webkitAudioContext)();ctx.resume();loadKit()}catch(e){}};
  const tt=document.createElement('div');tt.id='tvt';tt.hidden=true;document.body.append(tt);let tto,hint=false;const toast=(t,ms)=>{tt.textContent=t;tt.hidden=false;clearTimeout(tto);if(ms)tto=setTimeout(()=>{tt.hidden=true},ms)};
  setInterval(()=>{const bad=playing&&ctx&&ctx.state!=='running';if(bad&&!hint){hint=true;toast('Für Ton OK drücken')}else if(!bad&&hint){hint=false;tt.hidden=true}},500);addEventListener('keydown',()=>{ctx&&ctx.resume()});addEventListener('pointerdown',()=>{ctx&&ctx.resume()});
  const rl=RELAY(TOPIC(code),m=>{if(m.f==='re'){rl.send({f:'tv',t:'hi'});return}if(m.f!=='rc')return;const now=Date.now(),fresh=!ready||m.t==='hi';lastRc=now;if(fresh){unlock();ready=true;ov.hidden=true;toast('Verbindung hergestellt von '+(m.n||'Gerät'),4000)}if(m.t==='hi')rl.send({f:'tv',t:'hi'});else if(m.t==='pi')rl.send({f:'tv',t:'pi'});else if(m.t==='st'){last=m.s;if(ready)apply(m.s)}});
  rl.send({f:'tv',t:'hi'});
- $('tvok').onclick=()=>{unlock();ready=true;ov.hidden=true;if(last)apply(last)};
+ $('tvok').onclick=()=>{if(ready)ov.hidden=true};
  function apply(s){
-  if(s.v==='home'){if(vw()!=='home'){if(hs){hs=false;try{history.back()}catch(e){}}goHome()}return}
-  if(s.v==='ex'){const e=ALLX.find(x=>x.id===s.id);if(!e)return;if(vw()!=='ex'||cur.id!==s.id){last2=null;open(e)}}
-  else if(s.v==='gen'){if(vw()!=='gen'){openGen();$('gen').hidden=true;$('lv').hidden=true}
-   if(s.g){const k=JSON.stringify(s.g);if(k!==lastBars){lastBars=k;if(playing)stop();cur={id:'fill',t:'Fill-Generator',bpm:s.bpm,soft:s.g.soft,bars:s.g.bars.map(de)};XS=29;$('sheet').innerHTML=svgAll(cur.bars,s.g.l,s.g.h)}}}
+  if(s.v==='home'){genOn=false;if(vw()!=='home'){if(hs){hs=false;try{history.back()}catch(e){}}goHome()}return}
+  if(s.v==='ex'){const e=ALLX.find(x=>x.id===s.id);if(!e)return;genOn=false;if(vw()!=='ex'||cur.id!==s.id){last2=null;open(e)}}
+  else if(s.v==='gen'){if(!genOn||vw()==='home'){genOn=true;lastBars='';openGen();$('gen').hidden=true;$('lv').hidden=true}
+   if(s.g){const k=JSON.stringify(s.g);if(k!==lastBars){lastBars=k;cur={id:'fill',t:'Fill-Generator',bpm:s.bpm,soft:s.g.soft,bars:s.g.bars.map(de)};XS=29;$('sheet').innerHTML=svgAll(cur.bars,s.g.l,s.g.h);if(playing&&ctx){idx=0;slot=0;pre=false;q=[];nextT=ctx.currentTime+.08}}}}
+  if(s.vo!=null&&s.vo!==vol){vol=s.vo;if(bus)bus.dry.gain.value=.8*vol}
   if(sel!==s.sel&&playing){idx=0;slot=0}if(lastKk===undefined&&!s.kk)lastKk=0;if(s.kk&&s.kk.n!==lastKk){const first=lastKk===undefined;lastKk=s.kk.n;if(!first&&vw()==='ex')kitHit(s.kk.k,true)}
   sel=s.sel;setBpm(s.bpm);$('bpmb').textContent='♩ '+bpm;$('cnt').checked=s.c;$('drm').checked=s.d;$('met').checked=s.m;chips();
   fit();setTimeout(fit,350);
@@ -432,7 +433,7 @@ if(MODE==='rc'){
  start=function(){rcPlay=true;$('play').textContent='Stopp'};
  $('play').onclick=()=>rcPlay?stop():start();
  const push=force=>{if(!rl)return;
-  const v=vw(),s={v,bpm,pl:rcPlay,sel,c:$('cnt').checked,d:$('drm').checked,m:$('met').checked};
+  const v=vw(),s={v,bpm,pl:rcPlay,sel,c:$('cnt').checked,d:$('drm').checked,m:$('met').checked,vo:vol};
   if(v==='ex')s.id=cur.id;if(rcKit.n)s.kk=rcKit;if(v==='gen'&&LA)s.g={bars:cur.bars.map(ser),soft:cur.soft,l:LA.l,h:LA.h};
   const j=JSON.stringify(s);if(j!==sent&&(force||Date.now()-tS>500)){sent=j;tS=Date.now();const pm=rl.send({f:'rc',t:'st',s});if(pm&&pm.then)pm.then(g=>{st.classList.toggle('err',!g);if(!g&&sent===j){sent='';tS=Date.now()+15000}})}};
  setInterval(()=>push(),300);window.rcPush=push;
@@ -440,6 +441,6 @@ if(MODE==='rc'){
 }
 renderHome();
 if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
-{const v=$('vol');v.value=Math.round(vol*100);v.oninput=()=>{vol=v.value/100;if(bus)bus.dry.gain.value=.8*vol;try{localStorage.setItem('bb-vol',vol)}catch(e){}};if(MODE==='rc')v.hidden=true}
+{const v=$('vol');v.value=Math.round(vol*100);v.oninput=()=>{vol=v.value/100;if(bus)bus.dry.gain.value=.8*vol;try{localStorage.setItem('bb-vol',vol)}catch(e){}}}
 try{if(MODE!=='rc'){ctx=ctx||new (window.AudioContext||window.webkitAudioContext)();loadKit()}}catch(e){}
 </script></body></html>
