@@ -69,3 +69,10 @@ Die Seite erkennt ihre Umgebung und wählt den Modus selbst. Zum Testen im Brows
 | `?m=dev` | normale Ansicht für Handy/Tablet/PC |
 
 Wird die Seite von einer Internet-Adresse (z. B. Netlify) statt vom Fernseher geladen, läuft die Verbindung zwischen Handy und Fernseher über den Dienst ntfy.sh. Der hat ein Tageslimit. In der App bleibt alles im WLAN.
+
+## 🏷️ Versionen & Signatur
+
+- **Versionsname:** steht in `app/build.gradle.kts` (`versionName`). Weg zur Version 1.0: `0.1.0-alpha` → `0.x.0-beta` → `1.0.0`.
+- **Versionsnummer:** `versionCode` zählt bei jedem GitHub-Bau automatisch hoch (Nummer des Laufs). So erkennt Android jede neue APK als Update.
+- **Signatur:** `app/debug.keystore` ist ein fester Schlüssel. Dadurch lässt sich die App ohne Deinstallation überschreiben. Der Schlüssel liegt öffentlich im Repository. Für eine Hobby-App zum Selbst-Installieren ist das in Ordnung. Für den Store wäre ein geheimer Schlüssel nötig.
+- **Wichtig:** Den Schlüssel nicht austauschen. Sonst lässt sich die alte App nicht mehr überschreiben und muss einmal deinstalliert werden.

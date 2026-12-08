@@ -3,6 +3,8 @@ name: APK bauen
 on:
   push:
     branches: [main]
+    paths-ignore:
+      - '**.md'
   workflow_dispatch:
 
 permissions:
@@ -34,4 +36,4 @@ jobs:
         run: |
           cp app/build/outputs/apk/debug/app-debug.apk Backbeat.apk
           gh release delete latest --cleanup-tag -y || true
-          gh release create latest Backbeat.apk --title "Backbeat Fire TV" --notes "Neueste Version der Fire-TV-App"
+          gh release create latest Backbeat.apk --title "Backbeat 0.1.0-alpha (Build ${{ github.run_number }})" --notes "Neueste Version. Alpha-Stand: Bedienung und Technik werden noch getestet."

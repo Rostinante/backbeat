@@ -6,7 +6,11 @@
 
 Noten mit Zählzeiten · Metronom & Drum-Sound · Fill-Generator · komplett offline
 
+![Status: Alpha](https://img.shields.io/badge/Status-Alpha_0.1-orange)
+
 [**⬇️ APK herunterladen**](../../releases/download/latest/Backbeat.apk) &nbsp;·&nbsp; [Alle Releases](../../releases)
+
+> ⚠️ **Alpha-Version:** Die App wird noch getestet. Fehler und Änderungen sind zu erwarten.
 
 </div>
 
@@ -26,7 +30,7 @@ Noten mit Zählzeiten · Metronom & Drum-Sound · Fill-Generator · komplett off
 ## 🚀 Schnellstart
 
 ### 1. APK holen
-Unter **[Releases → latest](../../releases/latest)** liegt die fertige Datei `Backbeat.apk`.
+Unter **[Releases → latest](../../releases/tag/latest)** liegt die fertige Datei `Backbeat.apk`.
 
 ### 2. Auf dem Fire Stick installieren
 1. **Einstellungen → Mein Fire TV → Entwickleroptionen →** „Apps unbekannter Herkunft“ für **Downloader** erlauben.
