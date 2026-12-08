@@ -86,3 +86,7 @@ python3 tools/make_artifact.py app/src/main/assets/index.html artifact.html
 ```
 
 Die Quelle der Wahrheit ist immer `app/src/main/assets/index.html`. Die Artifact-Variante unterscheidet sich nur in drei Stellen (kein Manifest/Service-Worker, Speichern über die Artifact-Schnittstelle). Im Artifact läuft die Verbindung zwischen Handy und Fernseher über ntfy.sh (Tageslimit), in der App im WLAN.
+
+## 🥁 Samples
+
+`app/src/main/assets/samples.js` enthält die Klänge als Base64-OGG (je Trommel 2–3 Lautstärkestufen, teils 2 Varianten). Erzeugt mit `tools/mk_samples.py` aus einem Klon von `sfzinstruments/DrumGizmo.MuldjordKit` (Pfad oben im Skript, Ausgabeordner als Argument). Aus dem Ausgabeordner wird `samples.js` zusammengesetzt (`manifest.json` + die OGG-Dateien als Base64 unter `d`). Die Artifact-Variante bindet `samples.js` direkt in die Seite ein (`tools/make_artifact.py`). In der Seite laden `loadKit()`/`sample()` die Klänge. Wenn etwas fehlt, greift `hit()` auf den Synthesizer zurück. Lizenz CC BY 4.0: Die Namensnennung steht auf der Startseite und in der README.
