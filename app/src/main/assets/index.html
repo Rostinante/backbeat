@@ -67,6 +67,12 @@ details.rh{margin:0}details.rh summary{display:flex;align-items:center;flex-wrap
 .item{min-height:56px;padding:12px 16px;border-radius:12px}.list{gap:8px}.lvl .item{margin-bottom:8px}
 .panel{padding:12px 14px;margin:8px 0;border-radius:12px}.chip{min-height:40px}.play{min-height:52px;min-width:120px}
 .sub{margin-bottom:12px}h1{margin:4px 0 2px}.lvl{margin:20px 0 6px}.bar{height:6px;margin:6px 0 10px}
+
+.tb{gap:10px 14px}.tempo{display:flex;align-items:center;gap:6px;margin-left:auto;background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:3px}.tempo .step{border:0;background:var(--card);width:40px;height:40px;min-width:40px}.tempo .bpm{min-width:3ch;text-align:center;font-size:1.5rem}
+.opts{margin-top:12px;gap:8px}.sr{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}.tw{display:inline-flex}
+.tg{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 16px 0 12px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-weight:600;cursor:pointer;-webkit-tap-highlight-color:transparent;user-select:none}.tg svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;opacity:.75}
+.sr:checked+.tg{background:var(--ac);border-color:var(--ac);color:var(--acink)}.sr:checked+.tg svg{opacity:1}.sr:focus-visible+.tg{outline:4px solid #ffc400;outline-offset:3px}
+.tgg{display:inline-flex;align-items:center;gap:10px;padding:0 14px 0 0;border-radius:999px;border:1px solid var(--line);background:var(--bg)}.tgg .tg{border:0}#vol{width:96px;height:28px;accent-color:var(--ac);margin:0}#drm:not(:checked)~#vol{opacity:.35;pointer-events:none}
 </style></head><body><main>
 <section id="home"><div class="chips" id="modes" role="group" aria-label="Modus"></div><div class="hero"><svg class="logo" viewBox="0 0 64 64" aria-hidden="true"><path d="M10 33v13c0 5 10 9 22 9s22-4 22-9V33" fill="var(--card)" stroke="var(--ink)" stroke-width="3"/><ellipse cx="32" cy="33" rx="22" ry="9" fill="var(--ac)" stroke="var(--ink)" stroke-width="3"/><path d="M20 43v8M32 45v9M44 43v8" stroke="var(--ink)" stroke-width="3" stroke-linecap="round"/><path d="M13 7l25 23M51 7L26 30" stroke="var(--ink)" stroke-width="5" stroke-linecap="round"/><circle cx="12" cy="6" r="4" fill="var(--ac)" stroke="var(--ink)" stroke-width="2.5"/><circle cx="52" cy="6" r="4" fill="var(--ac)" stroke="var(--ink)" stroke-width="2.5"/></svg><h1>Backbeat</h1></div><p class="sub">Not quite my tempo.</p><div class="list" id="list"></div>
 <p class="sub" style="text-align:center;font-size:.8rem;margin-top:24px">Klänge: MuldjordKit von DrumGizmo, CC BY 4.0</p>
@@ -83,9 +89,7 @@ details.rh{margin:0}details.rh summary{display:flex;align-items:center;flex-wrap
 <div class="row" id="rr" style="margin:14px 0 8px"><b>Rhythmus</b></div><div class="chips" id="rch"></div>
 <div class="row" id="dr2" style="margin:14px 0 8px"><b>Trommeln</b></div><div class="chips" id="dch"></div>
 <div class="row" style="margin-top:14px"><button class="play" id="newf">Zufälliger Fill</button><button class="step" style="width:auto;padding:0 18px;font-size:1rem" id="xml">MusicXML sichern</button></div><p class="note" id="fd" style="margin:10px 0 0"></p><p class="note" id="gm" style="margin:4px 0 0"></p></div>
-<div class="panel" id="tp"><div class="row"><button class="play" id="play">Start</button><div class="pos" id="pos" aria-live="polite"></div></div>
-<div class="row" style="margin-top:14px"><button class="step" id="m" aria-label="Langsamer">−</button><div class="bpm" id="bpm">70</div><button class="step" id="p" aria-label="Schneller">+</button></div>
-<div class="row" style="margin-top:6px"><label class="t"><input type="checkbox" id="drm" checked>Schlagzeug-Sound</label><label class="t"><input type="checkbox" id="met" checked>Metronom</label><label class="t"><input type="checkbox" id="cnt" checked>Einzähler</label><label class="t">Lautstärke <input type="range" id="vol" min="30" max="150" value="100" aria-label="Lautstärke"></label><label class="t"><input type="checkbox" id="dn">Als geschafft markieren</label></div></div>
+<div class="panel" id="tp"><div class="row tb"><button class="play" id="play">Start</button><div class="pos" id="pos" aria-live="polite"></div><div class="tempo"><button class="step" id="m" aria-label="Langsamer">−</button><div class="bpm" id="bpm">70</div><button class="step" id="p" aria-label="Schneller">+</button></div></div><div class="row opts"><div class="tgg"><input type="checkbox" class="sr" id="drm" checked><label class="tg" for="drm"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="9" rx="8" ry="3"/><path d="M4 9v6c0 1.7 3.6 3 8 3s8-1.3 8-3V9M9 20l-2 2m8-2l2 2"/></svg>Schlagzeug</label><input type="range" id="vol" min="30" max="150" value="100" aria-label="Lautstärke"></div><span class="tw"><input type="checkbox" class="sr" id="met" checked><label class="tg" for="met"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 21h8l-2-17h-4z"/><path d="M12 15l4-7"/></svg>Metronom</label></span><span class="tw"><input type="checkbox" class="sr" id="cnt" checked><label class="tg" for="cnt"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h3v8M12 8h4v3h-4v5h4M20 8v8"/></svg>Einzähler</label></span><span class="tw" style="margin-left:auto"><input type="checkbox" class="sr" id="dn"><label class="tg" for="dn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Geschafft</label></span></div></div>
 <div class="panel" id="tk"><div class="row" style="margin-bottom:10px"><b>Takt · 4/4</b></div><div class="chips" id="chips"></div></div>
 <div class="paper" id="kit" hidden><svg viewBox="0 0 360 240" role="img" aria-label="Schlagzeug von vorn: antippen zum Anspielen">
 <g class="kp" id="k-H" data-k="H" role="button" aria-label="Hi-Hat"><ellipse cx="40" cy="92" rx="32" ry="6"/><ellipse cx="40" cy="101" rx="32" ry="6"/></g>
@@ -160,9 +164,9 @@ function loadKit(){if(KL||!window.BBS||!ctx)return;KL=true;KB={};const B=window.
  for(const k in B.m)KB[k]=B.m[k].map(l=>l.map(()=>null));
  for(const k in B.m)B.m[k].forEach((l,i)=>l.forEach((n,j)=>{try{const bin=atob(B.d[n]),u=new Uint8Array(bin.length);for(let x=0;x<bin.length;x++)u[x]=bin.charCodeAt(x);
   jobs.push(new Promise(r=>{const p=ctx.decodeAudioData(u.buffer,b=>{let m=.01;for(let c=0;c<b.numberOfChannels;c++){const d=b.getChannelData(c);for(let x=0;x<d.length;x++){const y=d[x]<0?-d[x]:d[x];if(y>m)m=y}}b.pk=m;KB[k][i][j]=b;r()},()=>r());p&&p.catch&&p.catch(()=>{})}))}catch(e){}}))}
-function sample(t,k,v){const L=KB&&KB[k];if(!L)return false;const n=L.length,th=n===3?[.45,.8]:[.7];let i=0;for(let x=0;x<th.length;x++)if(v>=th[x])i=x+1;
+function sample(t,k,v){const L=KB&&KB[k];if(!L)return false;const n=L.length,th=n===3?[.6,.88]:[.7];let i=0;for(let x=0;x<th.length;x++)if(v>=th[x])i=x+1;
  const vs=L[i].filter(Boolean);if(!vs.length)return false;let j=Math.random()*vs.length|0;if(vs.length>1&&lastRR[k+i]===j)j=(j+1)%vs.length;lastRR[k+i]=j;
- const s=ctx.createBufferSource(),g=ctx.createGain();s.buffer=vs[j];g.gain.value=Math.min(1.15,v*.95)/vs[j].pk*(KG[k]||1);s.connect(g);g.connect(bus.dry);s.start(t);return true}
+ const s=ctx.createBufferSource(),g=ctx.createGain();s.buffer=vs[j];const e=v>=.7?Math.min(1.15,v):.7*Math.pow(v/.7,2.2);g.gain.value=e*.95/vs[j].pk*(KG[k]||1);s.connect(g);g.connect(bus.dry);s.start(t);return true}
 function hit(t,k,v){if(!bus)initBus();loadKit();v*=1+(Math.random()-.5)*.1;if('KSHhmfCr'.includes(k)&&sample(t,k,v))return;
  if(k==='K'){tone(t,175,50,.95*v,.4,'sine',.05,.16);tone(t,100,44,.5*v,.34,'sine',.03,.3);nse(t,'bandpass',3000,.3*v,.012,1.1,.02)}
  else if(k==='S'){tone(t,330,195,.3*v,.1,'triangle',.18,.5);tone(t,190,165,.42*v,.17,'sine',.18,.5);nse(t,'highpass',2400,.5*v,.2,.7,.3);nse(t,'bandpass',5200,.3*v,.12,1.4,.25);nse(t,'bandpass',1000,.22*v,.03,1,.1)}
@@ -171,14 +175,14 @@ function hit(t,k,v){if(!bus)initBus();loadKit();v*=1+(Math.random()-.5)*.1;if('K
  else if(k==='C')crash(t,v)
  else if(k==='r'){tone(t,880,870,.22*v,.9,'triangle',.3,.9);tone(t,1320,1310,.14*v,.7,'triangle',.3,.9);metal(t,.06*v,.7,5000,9000,.3,1.5)}
  else if(k==='c')tone(t,k==='c'&&q.acc?2300:1500,1500,.35,.03,'square',0)}
-function click(t,acc){const o=ctx.createOscillator(),g=ctx.createGain();o.type='square';o.frequency.value=acc?2200:1500;env(g,t,.25*vol,.035);o.connect(g).connect(ctx.destination);o.start(t);o.stop(t+.06)}
+function click(t,acc){const o=ctx.createOscillator(),g=ctx.createGain();o.type='square';o.frequency.value=acc?2200:1500;env(g,t,.25,.035);o.connect(g).connect(ctx.destination);o.start(t);o.stop(t+.06)}
 function order(){return sel===null?cur.bars.map((_,i)=>i):[sel]}
 function sched(){
  while(nextT<ctx.currentTime+.15){
   const sd=60/bpm/4,o=order();
   if(pre){if(slot%4===0)click(nextT,slot===0);q.push({t:nextT,bar:-1,beat:slot/4|0});slot++;if(slot>=16){pre=false;slot=0;idx=0}}
   else{const bi=o[idx%o.length],soft=cur.soft||.75;
-   if($('drm').checked)cur.bars[bi].forEach(([s,k,a])=>{if(s>=slot&&s<slot+1)hit(nextT+(s-slot)*sd,k,a?1:soft)});
+   if($('drm').checked)cur.bars[bi].forEach(([s,k,a,g])=>{if(s>=slot&&s<slot+1)hit(nextT+(s-slot)*sd,k,a?1:g?soft*.75:soft)});
    if($('met').checked&&slot%4===0)click(nextT,slot===0);
    q.push({t:nextT,bar:bi,beat:slot/4|0,slot});slot++;if(slot>=(cur.len||16)){slot=0;idx++}}
   nextT+=sd}}
@@ -420,6 +424,6 @@ if(MODE==='rc'){
 }
 renderHome();
 if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
-{const v=$('vol');v.value=Math.round(vol*100);v.oninput=()=>{vol=v.value/100;if(bus)bus.dry.gain.value=.8*vol;try{localStorage.setItem('bb-vol',vol)}catch(e){}};if(MODE==='rc')v.parentElement.hidden=true}
+{const v=$('vol');v.value=Math.round(vol*100);v.oninput=()=>{vol=v.value/100;if(bus)bus.dry.gain.value=.8*vol;try{localStorage.setItem('bb-vol',vol)}catch(e){}};if(MODE==='rc')v.hidden=true}
 try{if(MODE!=='rc'){ctx=ctx||new (window.AudioContext||window.webkitAudioContext)();loadKit()}}catch(e){}
 </script></body></html>
