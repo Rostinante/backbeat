@@ -85,7 +85,7 @@ Zum schnellen Ausprobieren im Browser gibt es dieselbe Seite als Claude-Artifact
 python3 tools/make_artifact.py app/src/main/assets/index.html artifact.html
 ```
 
-Die Quelle der Wahrheit ist immer `app/src/main/assets/index.html`. Die Artifact-Variante unterscheidet sich nur in drei Stellen (kein Manifest/Service-Worker, Speichern über die Artifact-Schnittstelle). Im Artifact läuft die Verbindung zwischen Handy und Fernseher über ntfy.sh (Tageslimit), in der App im WLAN.
+Die Quelle der Wahrheit ist immer `app/src/main/assets/index.html`. Die Artifact-Variante unterscheidet sich nur in zwei Stellen (kein Manifest/Service-Worker, `samples.js` direkt in die Seite eingebunden). Im Artifact läuft die Verbindung zwischen Handy und Fernseher über ntfy.sh (Tageslimit), in der App im WLAN.
 
 ## 🥁 Samples
 

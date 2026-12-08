@@ -92,7 +92,7 @@ details.rh{margin:0}details.rh summary{display:flex;align-items:center;flex-wrap
 <div class="row" id="sr" style="margin:14px 0 8px"><b>Fill ab Schlag</b></div><div class="chips" id="sch"></div>
 <div class="row" id="rr" style="margin:14px 0 8px"><b>Rhythmus</b></div><div class="chips" id="rch"></div>
 <div class="row" id="dr2" style="margin:14px 0 8px"><b>Trommeln</b></div><div class="chips" id="dch"></div>
-<div class="row" style="margin-top:14px"><button class="play" id="newf">Zufälliger Fill</button><button class="step" style="width:auto;padding:0 18px;font-size:1rem" id="xml">MusicXML sichern</button></div><p class="note" id="fd" style="margin:10px 0 0"></p><p class="note" id="gm" style="margin:4px 0 0"></p></div>
+<div class="row" style="margin-top:14px"><button class="play" id="newf">Zufälliger Fill</button></div><p class="note" id="fd" style="margin:10px 0 0"></p><p class="note" id="gm" style="margin:4px 0 0"></p></div>
 <div class="panel" id="tp"><div class="row tb"><button class="play" id="play">Start</button><div class="pos" id="pos" aria-live="polite"></div><div class="tempo"><button class="step" id="m" aria-label="Langsamer">−</button><div class="bpm" id="bpm">70</div><button class="step" id="p" aria-label="Schneller">+</button></div></div><div class="row opts"><div class="tgg"><input type="checkbox" class="sr" id="drm" checked><label class="tg" for="drm"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="9" rx="8" ry="3"/><path d="M4 9v6c0 1.7 3.6 3 8 3s8-1.3 8-3V9M9 20l-2 2m8-2l2 2"/></svg>Schlagzeug</label><input type="range" id="vol" min="30" max="150" value="100" aria-label="Lautstärke"></div><span class="tw"><input type="checkbox" class="sr" id="met" checked><label class="tg" for="met"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 21h8l-2-17h-4z"/><path d="M12 15l4-7"/></svg>Metronom</label></span><span class="tw"><input type="checkbox" class="sr" id="cnt" checked><label class="tg" for="cnt"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h3v8M12 8h4v3h-4v5h4M20 8v8"/></svg>Einzähler</label></span><span class="tw" style="margin-left:auto"><input type="checkbox" class="sr" id="dn"><label class="tg" for="dn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Geschafft</label></span></div></div>
 <div class="panel" id="tk"><div class="row" style="margin-bottom:10px"><b>Takt · 4/4</b></div><div class="chips" id="chips"></div></div>
 <div class="paper" id="kit" hidden><svg viewBox="0 0 360 240" role="img" aria-label="Schlagzeug von vorn: antippen zum Anspielen">
@@ -233,6 +233,12 @@ function ctl(){chipRow('rch',[['Gemischt',false],['Nur Sechzehntel',true]],v=>!!
  chipRow('fch',FILLS.map((f,i)=>['Fill '+(i+1),i]),v=>!rnd&&v===fi,pickFill);
  chipRow('sch',[1,2,3,4].map(n=>[String(n),n,'Fill beginnt auf Schlag '+n]),v=>v===sb,v=>{sb=v;gen()});
  chipRow('dch',[['Nur Snare','snare'],['Je Viertel verschieden','mix']],v=>v===dm,v=>{dm=v;gen()})}
+let wq=null,wd=null;
+function rollWhole(){const key=(q,d)=>q.join('')+d.join(),old=wq&&key(wq,wd);let q,d;do{q=[0,1,2,3].map(()=>Math.random()<.5?'e':'s');d=shuf(DRUMS)}while(!(q.includes('e')&&q.includes('s'))||key(q,d)===old);wq=q;wd=d;genWhole()}
+function genWhole(){const gv=[...E8.map(s=>[s,'H']),[4,'S'],[12,'S'],[0,'K'],[8,'K'],[10,'K']],b1=[...gv,[0,'C']],b2=[];
+ wq.forEach((t,b)=>(t==='e'?[0,2]:[0,1,2,3]).forEach(x=>b2.push([b*4+x,wd[b]])));b1.full=b2.full=true;cnt(b1);cnt(b2);
+ cur={id:'fill',t:'Fill-Generator',bpm,soft:.8,bars:[b1,b2]};sel=null;$('sheet').innerHTML=svgAll(cur.bars,'Ganzer Takt',0);ctl();
+ $('fd').textContent='Pro Viertel Achtel oder Sechzehntel auf einer Trommel: '+wd.map(k=>DN[k]).join(' → ')+'. Takt 1 ist der Groove, Takt 2 ist der gelb markierte Fill.';$('gm').textContent='';chips()}
 function pickFill(i){rnd=null;s16=false;fi=i;dr=shuf(DRUMS);gen()}
 function rollFill(){const key=(r,d)=>r.map(e=>e.c.join()).join('|')+d.join(),old=rnd&&key(rnd,dr);let r,d;do{r=[0,1,2,3].map(()=>{const P=s16?P16:POOL;return P[Math.random()*P.length|0]});d=shuf(DRUMS)}while(key(r,d)===old);rnd=r;dr=d;gen()}
 function gen(){const gv=[...E8.map(s=>[s,'H']),[4,'S'],[12,'S'],[0,'K'],[8,'K'],[10,'K']],b1=[...gv,[0,'C']],st=(sb-1)*4,ev=[];
@@ -247,7 +253,7 @@ const bqEv=(q,i)=>BQ[q][i].split(' ').map(t=>[q*4+ +t[0],t[1]]);
 function rollBd(){const key=r=>r.join(),old=bqp&&key(bqp);let r;do{r=[0,1,2,3].map(q=>Math.random()*BQ[q].length|0)}while(key(r)===old);bqp=r;genBd()}
 function genBd(){const gv=[...E8.map(s=>[s,'H']),[4,'S'],[12,'S'],[0,'K'],[8,'K'],[10,'K']],b1=[...gv,[0,'C']],b2=bqp.flatMap((i,q)=>bqEv(q,i));b1.full=b2.full=true;cnt(b1);cnt(b2);
  cur={id:'fill',t:'Fill-Generator',bpm,soft:.8,bars:[b1,b2]};sel=null;$('sheet').innerHTML=svgAll(cur.bars,'Bassdrum-Fill',0);chips();
- $('fd').textContent='Level 3: Je Schlag ein Viertel aus den Übungstakten, die Bassdrum spielt dabei nur Einer (1 Schlag) oder Doubles (2 Schläge). Auf 2 und 4 liegt immer die Snare, darunter spielt die Bassdrum nie. Takt 1 ist der Groove, Takt 2 ist der gelb markierte Fill ab Schlag 1.';$('gm').textContent=''}
+ $('fd').textContent='Level 4: Je Schlag ein Viertel aus den Übungstakten, die Bassdrum spielt dabei nur Einer (1 Schlag) oder Doubles (2 Schläge). Auf 2 und 4 liegt immer die Snare, darunter spielt die Bassdrum nie. Takt 1 ist der Groove, Takt 2 ist der gelb markierte Fill ab Schlag 1.';$('gm').textContent=''}
 let l3='w',t3=null,g3='R',a3='v',dr3=shuf(DRUMS),pr3=[];
 function roll3(){const n=l3==='w'?4:2,k=g3==='R'?'A':'B';t3=Array(n).fill(k);dr3=shuf(DRUMS);pr3=t3.map(()=>shuf(DRUMS).slice(0,2));gen3()}
 function gen3(){const gv=[...E8.map(s=>[s,'H']),[4,'S'],[12,'S'],[0,'K'],[8,'K'],[10,'K']],b1=[...gv,[0,'C']],s0=l3==='w'?0:8,ev=[];let st=' '.repeat(s0),p=s0;
@@ -256,29 +262,16 @@ function gen3(){const gv=[...E8.map(s=>[s,'H']),[4,'S'],[12,'S'],[0,'K'],[8,'K']
  const b2=[...gv.filter(e=>e[0]<s0),...ev];b1.full=b2.full=true;b2.st=st;cnt(b1);cnt(b2);
  cur={id:'fill',t:'Fill-Generator',bpm,soft:.5,bars:[b1,b2]};sel=null;$('sheet').innerHTML=svgAll(cur.bars,l3==='w'?'3er-Gruppen · ganzer Takt (3-3-3-3-4)':'3er-Gruppen · halber Takt (3-3-2)',s0);
  chipRow('lch',[['Ganzer Takt','w'],['Halber Takt','h']],v=>v===l3,v=>{l3=v;roll3()});chipRow('ach',[['Auf Snare','s'],['Verteilt','v']],v=>v===a3,v=>{a3=v;roll3()});chipRow('gch',[['Rll','R'],['RLK','K']],v=>v===g3,v=>{g3=v;roll3()});chips();$('fd').textContent='';$('gm').textContent=''}
-const LV=[{k:'Level 1',t:'Viertel-Fills'},{k:'Level 2',t:'3er-Gruppen'},{k:'Level 3',t:'Bassdrum-Variationen'}];
+const LV=[{k:'Level 1',t:'Ganze Takt Fill-ins'},{k:'Level 2',t:'Viertel-Fill-ins'},{k:'Level 3',t:'3er-Gruppen'},{k:'Level 4',t:'Bassdrum-Variationen'}];
 function lvl(n){stop();const L=LV[n-1],ph=!!L.ph,c=$('lv');c.innerHTML='';
- LV.forEach((x,i)=>{const b=document.createElement('button');b.className='tab';b.setAttribute('role','tab');b.setAttribute('aria-selected',i+1===n);b.innerHTML='<small>'+x.k+'</small><b>'+x.t+'</b>'+(x.ph?'<em>Noten folgen</em>':'');b.onclick=()=>lvl(i+1);c.append(b)});
+ LV.forEach((x,i)=>{const b=document.createElement('button');b.className='tab';b.setAttribute('role','tab');b.setAttribute('aria-selected',i+1===n);b.innerHTML='<b>'+x.t+'</b><small>'+x.k+'</small>'+(x.ph?'<em>Noten folgen</em>':'');b.onclick=()=>lvl(i+1);c.append(b)});
  ['gen','tp','tk','sheet','vn'].forEach(i=>$(i).hidden=ph);$('lvph').hidden=!ph;
  $('d').textContent='';
- lv=n;[$('rh'),$('sr'),$('sch'),$('rr'),$('rch'),$('dr2'),$('dch')].forEach(e=>e.hidden=n!==1);[$('lr'),$('lch'),$('gr3'),$('gch'),$('ar3'),$('ach')].forEach(e=>e.hidden=n!==2);if(!ph&&cur.id==='fill'&&cur.bars[1].length)n===3?(bqp?genBd():rollBd()):n===2?(t3?gen3():roll3()):gen();
+ lv=n;[$('rh'),$('sr'),$('sch'),$('rr'),$('rch'),$('dr2'),$('dch')].forEach(e=>e.hidden=n!==2);[$('lr'),$('lch'),$('gr3'),$('gch'),$('ar3'),$('ach')].forEach(e=>e.hidden=n!==3);if(!ph&&cur.id==='fill'&&cur.bars[1].length)n===4?(bqp?genBd():rollBd()):n===3?(t3?gen3():roll3()):n===2?gen():(wq?genWhole():rollWhole());
  if(ph){$('lvk').textContent=L.k;$('lvt').textContent=L.t;$('lvd').textContent=''}}
 function openGen(){pushV();stop();XS=29;$('kit').hidden=true;$('tk').hidden=false;$('sheet').className='paper';cur={id:'fill',bars:[[],[]]};$('home').hidden=true;$('ex').hidden=false;$('gen').hidden=false;$('dn').parentElement.hidden=true;$('vn').textContent='';$('t').textContent='Fill-Generator';
- $('d').textContent='';setBpm(80);$('lv').hidden=false;lvl(1);rollFill();$('pos').textContent='';scrollTo(0,0)}
-$('newf').onclick=()=>lv===3?rollBd():lv===2?roll3():rollFill();
-const DR={K:['F',4,36,'Bassdrum'],f:['A',4,43,'Floor Tom'],S:['C',5,38,'Snare'],m:['D',5,47,'Low Tom'],h:['E',5,50,'High Tom'],H:['G',5,42,'Hi-Hat'],C:['A',5,49,'Crash']};
-const TY={8:'half',4:'quarter',2:'eighth',1:'16th'};
-function rests(n,p){let o='';while(n>0){for(const c of [8,4,2,1])if(c<=n&&p%c===0){o+=`<note><rest/><duration>${c}</duration><voice>1</voice><type>${TY[c]}</type></note>`;n-=c;p+=c;break}}return o}
-function toXML(bars){const used=[...new Set(bars.flat().map(e=>e[1]))];
- let x='<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE score-partwise PUBLIC "-//Recordare//DTD MusicXML 3.1 Partwise//EN" "http://www.musicxml.org/dtds/partwise.dtd"><score-partwise version="3.1"><part-list><score-part id="P1"><part-name>Drums</part-name>';
- used.forEach(k=>x+=`<score-instrument id="P1-I${DR[k][2]}"><instrument-name>${DR[k][3]}</instrument-name></score-instrument>`);
- used.forEach(k=>x+=`<midi-instrument id="P1-I${DR[k][2]}"><midi-channel>10</midi-channel><midi-unpitched>${DR[k][2]+1}</midi-unpitched></midi-instrument>`);
- x+='</score-part></part-list><part id="P1">';
- bars.forEach((b,i)=>{x+=`<measure number="${i+1}">`+(i?'':'<attributes><divisions>4</divisions><time><beats>4</beats><beat-type>4</beat-type></time><clef><sign>percussion</sign><line>2</line></clef></attributes>');
-  const m={},gh={};b.forEach(([s,k,a,g])=>{(m[s]=m[s]||[]).push(k);if(g)gh[s+k]=1});let p=0;
-  const ss=Object.keys(m).map(Number).sort((a,c)=>a-c);ss.forEach((s,ii)=>{const L=b.full?Math.min(ii+1<ss.length?ss[ii+1]:16,(s/4|0)*4+4)-s:1;x+=rests(s-p,p);m[s].forEach((k,j)=>{const d=DR[k];x+=`<note>${j?'<chord/>':''}<unpitched><display-step>${d[0]}</display-step><display-octave>${d[1]}</display-octave></unpitched><duration>${L}</duration><instrument id="P1-I${d[2]}"/><voice>1</voice><type>${TY[L]}</type><stem>up</stem>${k==='H'||k==='C'?'<notehead>x</notehead>':gh[s+k]?'<notehead parentheses="yes">normal</notehead>':''}</note>`});p=s+L});
-  x+=rests(16-p,p)+'</measure>'});return x+'</part></score-partwise>'}
-$('xml').onclick=()=>{const g=$('gm');try{const u=URL.createObjectURL(new Blob([toXML(cur.bars)],{type:'application/vnd.recordare.musicxml+xml'})),a=document.createElement('a');a.href=u;a.download='backbeat-fill.musicxml';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);g.textContent='Gespeichert als backbeat-fill.musicxml. Öffne die Datei in MuseScore.'}catch(e){g.textContent='Speichern hat nicht geklappt.'}};
+ $('d').textContent='';setBpm(80);$('lv').hidden=false;lvl(1);rollWhole();$('pos').textContent='';scrollTo(0,0)}
+$('newf').onclick=()=>lv===4?rollBd():lv===3?roll3():lv===2?rollFill():rollWhole();
 let view='own';
 function hidePh(){document.querySelectorAll('rect[id^=ph]').forEach(r=>r.style.display='none')}
 function showSheet(){$('sheet').className='paper stk';$('sheet').innerHTML=svgEx(cur);$('vn').textContent='';$('sheet')._w=-1;$('sheet').scrollTop=0;win(sel===null?0:sel,'now');requestAnimationFrame(()=>fitStk())}
