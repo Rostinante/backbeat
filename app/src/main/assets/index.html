@@ -159,10 +159,10 @@ let KB=null,KL=false,lastRR={};const KG={K:1,S:.9,H:.55,h:.85,m:.85,f:.85,C:.55,
 function loadKit(){if(KL||!window.BBS||!ctx)return;KL=true;KB={};const B=window.BBS,jobs=[];
  for(const k in B.m)KB[k]=B.m[k].map(l=>l.map(()=>null));
  for(const k in B.m)B.m[k].forEach((l,i)=>l.forEach((n,j)=>{try{const bin=atob(B.d[n]),u=new Uint8Array(bin.length);for(let x=0;x<bin.length;x++)u[x]=bin.charCodeAt(x);
-  jobs.push(new Promise(r=>{const p=ctx.decodeAudioData(u.buffer,b=>{KB[k][i][j]=b;r()},()=>r());p&&p.catch&&p.catch(()=>{})}))}catch(e){}}))}
-function sample(t,k,v){const L=KB&&KB[k];if(!L)return false;const n=L.length,nom=n===3?[.4,.75,1]:[.55,1];let i=0;for(let x=0;x<n;x++)if(v>=nom[x]-.17)i=x;
+  jobs.push(new Promise(r=>{const p=ctx.decodeAudioData(u.buffer,b=>{let m=.01;for(let c=0;c<b.numberOfChannels;c++){const d=b.getChannelData(c);for(let x=0;x<d.length;x++){const y=d[x]<0?-d[x]:d[x];if(y>m)m=y}}b.pk=m;KB[k][i][j]=b;r()},()=>r());p&&p.catch&&p.catch(()=>{})}))}catch(e){}}))}
+function sample(t,k,v){const L=KB&&KB[k];if(!L)return false;const n=L.length,th=n===3?[.45,.8]:[.7];let i=0;for(let x=0;x<th.length;x++)if(v>=th[x])i=x+1;
  const vs=L[i].filter(Boolean);if(!vs.length)return false;let j=Math.random()*vs.length|0;if(vs.length>1&&lastRR[k+i]===j)j=(j+1)%vs.length;lastRR[k+i]=j;
- const s=ctx.createBufferSource(),g=ctx.createGain();s.buffer=vs[j];g.gain.value=Math.min(1.3,v/nom[i])*(KG[k]||1);s.connect(g);g.connect(bus.dry);s.start(t);return true}
+ const s=ctx.createBufferSource(),g=ctx.createGain();s.buffer=vs[j];g.gain.value=Math.min(1.15,v*.95)/vs[j].pk*(KG[k]||1);s.connect(g);g.connect(bus.dry);s.start(t);return true}
 function hit(t,k,v){if(!bus)initBus();loadKit();v*=1+(Math.random()-.5)*.1;if('KSHhmfCr'.includes(k)&&sample(t,k,v))return;
  if(k==='K'){tone(t,175,50,.95*v,.4,'sine',.05,.16);tone(t,100,44,.5*v,.34,'sine',.03,.3);nse(t,'bandpass',3000,.3*v,.012,1.1,.02)}
  else if(k==='S'){tone(t,330,195,.3*v,.1,'triangle',.18,.5);tone(t,190,165,.42*v,.17,'sine',.18,.5);nse(t,'highpass',2400,.5*v,.2,.7,.3);nse(t,'bandpass',5200,.3*v,.12,1.4,.25);nse(t,'bandpass',1000,.22*v,.03,1,.1)}
