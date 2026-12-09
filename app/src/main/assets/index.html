@@ -388,6 +388,7 @@ let LA=null;{const sa=svgAll;svgAll=function(b,l,h){LA={l,h};return sa(b,l,h)}}
 const vw=()=>!$('home').hidden?'home':!$('gen').hidden?'gen':'ex',ALLX=[...EX,TH1,TH0,TH];
 const norm=c=>(c||'').toUpperCase().replace(/[^A-Z0-9]/g,'');
 if(MODE==='tv'){
+ document.documentElement.setAttribute('data-theme','dark');
  const zoom=()=>{document.body.style.zoom=Math.max(1,innerWidth/1300)};zoom();addEventListener('resize',zoom);
  let code=norm(LS.g('bb-tvcode'));if(code.length!==6){const A='ABCDEFGHJKMNPQRSTUVWXYZ23456789';code='';for(let i=0;i<6;i++)code+=A[Math.random()*A.length|0];LS.s('bb-tvcode',code)}
  const bd=document.createElement('div');bd.id='badge';const dock=()=>{const t=$('home').hidden?document.body:$('modes');if(bd.parentNode!==t)t.prepend(bd)};setInterval(dock,300);bd.innerHTML='<span id="bpmb"></span>'+code;bd.tabIndex=0;bd.onkeydown=e=>{if(e.key==='Enter')bd.click()};bd.setAttribute('role','button');bd.onclick=()=>{if(!ready)return;ov.hidden=false;$('tvok').hidden=false;$('tvok').focus()};dock();const hideUI=()=>{[$('tp'),$('chips')].forEach(e=>{const p=e&&e.closest('.panel');if(p)p.style.display='none'})};hideUI();
