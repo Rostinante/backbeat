@@ -9,7 +9,7 @@ android {
     defaultConfig {
         applicationId = "de.backbeat.tv"
         minSdk = 22
-        targetSdk = 33
+        targetSdk = 34
         // Versionsnummer zählt bei jedem GitHub-Bau automatisch hoch
         versionCode = System.getenv("GITHUB_RUN_NUMBER")?.toIntOrNull() ?: 1
         // Alpha -> Beta -> 1.0: hier anpassen
