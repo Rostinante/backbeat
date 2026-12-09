@@ -69,8 +69,12 @@ for k,(inst,close,tail,tg,rr,bal) in DEF.items():
         man[k].append([])
         for ri,a in enumerate(row):
             a=np.clip(a*g,-1,1)
-            name='%s%d%d'%(k,li,ri);p=OUT+'/'+name+'.ogg'
-            subprocess.run(['ffmpeg','-y','-v','error','-f','f32le','-ar','44100','-ac','2','-i','-','-c:a','libvorbis','-q:a','2',p],input=a.astype(np.float32).tobytes(),check=True)
+            name='%s%d%d'%(k,li,ri);p=OUT+'/'+name+'.mp3'
+            subprocess.run(['ffmpeg','-y','-v','error','-f','f32le','-ar','44100','-ac','2','-i','-','-c:a','libmp3lame','-q:a','2',p],input=a.astype(np.float32).tobytes(),check=True)
             man[k][-1].append(name)
             print(name,round(len(a)/44100,2),os.path.getsize(p))
 json.dump(man,open(OUT+'/manifest.json','w'))
+
+# samples.js zusammensetzen (MP3: laeuft in allen Browsern, auch Safari/iPad)
+d={n:base64.b64encode(open(OUT+'/'+n+'.mp3','rb').read()).decode() for r in man.values() for l in r for n in l}
+open(OUT+'/samples.js','w').write('window.BBS={m:'+json.dumps(man,separators=(',',':'))+',d:'+json.dumps(d,separators=(',',':'))+'};')

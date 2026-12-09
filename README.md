@@ -101,4 +101,4 @@ Die Handy-App merkt sich den zuletzt gefundenen Fernseher nicht. Sie sucht bei j
 
 ## 🥁 Klänge
 
-Die Schlagzeugklänge stammen aus dem **MuldjordKit** des DrumGizmo-Teams (Lars Muldjord), Lizenz [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Quelle: [sfzinstruments/DrumGizmo.MuldjordKit](https://github.com/sfzinstruments/DrumGizmo.MuldjordKit). Ich habe die Aufnahmen gemischt, gekürzt und in kleine OGG-Dateien umgewandelt (`app/src/main/assets/samples.js`, rund 0,5 MB). Fehlt eine Datei, spielt die App den eingebauten Synthesizer.
+Die Schlagzeugklänge stammen aus dem **MuldjordKit** des DrumGizmo-Teams (Lars Muldjord), Lizenz [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Quelle: [sfzinstruments/DrumGizmo.MuldjordKit](https://github.com/sfzinstruments/DrumGizmo.MuldjordKit). Ich habe die Aufnahmen gemischt, gekürzt und in kleine MP3-Dateien umgewandelt (`app/src/main/assets/samples.js`, rund 0,5 MB). Fehlt eine Datei, spielt die App den eingebauten Synthesizer.
