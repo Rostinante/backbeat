@@ -89,8 +89,7 @@ body.tv #sheet.stk.sc{-webkit-mask-image:none!important;mask-image:none!importan
 <button class="back" id="back">‹ Alle Übungen</button><div class="hd"><h1 id="t"></h1><span id="dnw"><input type="checkbox" class="sr" id="dn"><label class="dk" for="dn" title="Geschafft" aria-label="Geschafft"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></label></span></div><p class="sub" id="d"></p>
 <div class="tabs" id="lv" role="tablist" aria-label="Fill-Art" hidden></div>
 <div class="phc" id="lvph" hidden><svg viewBox="0 0 360 100" aria-hidden="true"><g stroke="var(--line)" stroke-width="2"><line x1="12" x2="348" y1="30" y2="30"/><line x1="12" x2="348" y1="42" y2="42"/><line x1="12" x2="348" y1="54" y2="54"/><line x1="12" x2="348" y1="66" y2="66"/><line x1="12" x2="348" y1="78" y2="78"/></g><path d="M24 44v22M32 44v22" stroke="var(--mut)" stroke-width="4"/><g fill="var(--line)"><ellipse cx="96" cy="72" rx="9" ry="6.5" transform="rotate(-20 96 72)"/><ellipse cx="156" cy="60" rx="9" ry="6.5" transform="rotate(-20 156 60)"/><ellipse cx="216" cy="72" rx="9" ry="6.5" transform="rotate(-20 216 72)"/><ellipse cx="276" cy="48" rx="9" ry="6.5" transform="rotate(-20 276 48)"/><rect x="104" y="14" width="180" height="5"/></g><g stroke="var(--line)" stroke-width="2.5"><line x1="104" x2="104" y1="70" y2="16"/><line x1="164" x2="164" y1="58" y2="16"/><line x1="224" x2="224" y1="70" y2="16"/><line x1="284" x2="284" y1="46" y2="16"/></g></svg><small id="lvk"></small><h2 id="lvt"></h2><p id="lvd"></p><span class="tag">Noten folgen</span></div>
-<div class="panel" id="gen" hidden><div class="chips" id="wch" style="margin-bottom:10px"></div><div class="chips" id="ac6" hidden style="margin-bottom:10px"></div><div class="chips" id="bd5" hidden style="margin-bottom:10px"></div><details class="rh" id="rh"><summary>Fill-Rhythmus</summary><div class="chips" id="fch" style="margin-bottom:6px"></div></details>
-<div class="row" id="gr3" hidden style="margin:14px 0 8px"><b>Gruppe</b></div><div class="chips" id="gch" hidden></div>
+<div class="panel" id="gen" hidden><div class="chips" id="wch" style="margin-bottom:10px"></div><div class="chips" id="ac6" hidden style="margin-bottom:10px"></div><div class="chips" id="bd5" hidden style="margin-bottom:10px"></div><div class="row" id="gr3" hidden style="margin:14px 0 8px"><b>Gruppe</b></div><div class="chips" id="gch" hidden></div>
 <div class="row" id="ocr" hidden style="margin:4px 0 8px"><b>Trommeln</b></div><div class="chips" id="och" hidden></div>
 <div class="row" id="sr" style="margin:14px 0 8px"><b>Fill ab Schlag</b></div><div class="chips" id="sch"></div>
 <div class="row" id="rr" style="margin:14px 0 8px"><b>Rhythmus</b></div><div class="chips" id="rch"></div>
@@ -240,7 +239,7 @@ const FILLS=[{t:'Sechzehntel durchgehend',s:ALL},{t:'Achtel + 2 Sechzehntel',s:b
 const POOL=FILLS.flatMap((f,k)=>[0,1,2,3].map(b=>({src:k,beat:b,c:f.s.filter(s=>s>>2===b).map(s=>s&3)})));
 const DRUMS=['S','h','f','m','H'],DN={S:'Snare',h:'High Tom',f:'Floor Tom',m:'Low Tom',H:'Hi-Hat'};
 const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
-let fi=0,rnd=null,sb=1,cw=false,dr=shuf(DRUMS),s16=false;const P16=POOL.filter(e=>e.c.length===4),CWD=['S','h','m','f'];
+let rnd=null,sb=1,cw=false,dr=shuf(DRUMS),s16=false;const P16=POOL.filter(e=>e.c.length===4),CWD=['S','h','m','f'];
 const GV=()=>[...E8.map(s=>[s,'H']),[4,'S'],[12,'S'],[0,'K'],[8,'K'],[10,'K']];
 function chipRow(id,items,isOn,fn){const c=$(id);c.innerHTML='';items.forEach(([l,v,al])=>{const b=document.createElement('button');b.className='chip';b.textContent=l;if(al)b.setAttribute('aria-label',al);b.setAttribute('aria-pressed',isOn(v));b.onclick=()=>fn(v);c.append(b)})}
 const SDM=[['Singles','sg'],['Doubles','db'],['Gemischt','mx']];
@@ -248,13 +247,13 @@ function ctl(){chipRow('ac6',SDM,v=>v===a6,v=>{a6=v;AS[v]?genAcc():rollAcc()});
  chipRow('bd5',SDM,v=>v===b5,v=>{b5=v;BS[v]?genBd():rollBd()});
  chipRow('wch',[['Achtel','e'],['Sechzehntel','s']],v=>v===w1,v=>{w1=v;WS[v]?genWhole():rollWhole()});
  chipRow('och',[['Zufällig',false],['Uhrzeigersinn',true,'Trommeln im Uhrzeigersinn ab Snare']],v=>v===cw,v=>{cw=v;genWhole()});
- chipRow('rch',[['Gemischt',false],['Nur Sechzehntel',true]],v=>!!rnd&&v===s16,v=>{s16=v;rollFill()});
- chipRow('fch',FILLS.map((f,i)=>['Fill '+(i+1),i]),v=>!rnd&&v===fi,pickFill);
- chipRow('sch',[1,2,3,4].map(n=>[String(n),n,'Fill beginnt auf Schlag '+n]),v=>v===sb,v=>{sb=v;lv===2?genWhole():gen()})}
+ chipRow('rch',[['Gemischt',false],['Nur Sechzehntel',true]],v=>v===s16,v=>{s16=v;rollFill()});
+ chipRow('sch',[1,2,3,4].map(n=>[String(n),n,'Fill beginnt auf Schlag '+n]),v=>v===sb,v=>{sb=v;lv===2?(mixd(WS.x.q)?genWhole():rollWhole()):gen()})}
 const ENDT=st=>st>0?'Takt 1 ist der Groove. In Takt 2 läuft er bis Schlag '+(st+1)+' weiter, ab dort kommt der gelb markierte Fill.':'Takt 1 ist der Groove, Takt 2 ist der gelb markierte Fill.';
 const WS={e:null,s:null,x:null};let w1='e';const wk=()=>lv===1?w1:'x';
+const mixd=q=>{const r=q.slice(lv===2?sb-1:0);return r.length<2||(r.includes('e')&&r.includes('s'))};
 function rollWhole(){const k=wk(),o=WS[k],key=(q,d)=>q.join('')+d.join(),old=o&&key(o.q,o.d);let q,d;
- do{q=[0,1,2,3].map(()=>k==='x'?(Math.random()<.5?'e':'s'):k);d=shuf(DRUMS)}while((k==='x'&&!(q.includes('e')&&q.includes('s')))||key(q,d)===old);WS[k]={q,d};genWhole()}
+ do{q=[0,1,2,3].map(()=>k==='x'?(Math.random()<.5?'e':'s'):k);d=shuf(DRUMS)}while((k==='x'&&!mixd(q))||key(q,d)===old);WS[k]={q,d};genWhole()}
 function genWhole(){const o=WS[wk()],wq=o.q,st=lv===2?sb-1:0,c=lv===2&&cw,wd=c?wq.map((_,b)=>CWD[(b-st+4)%4]):o.d,gv=GV(),b1=[...gv,[0,'C']],b2=gv.filter(e=>e[0]<st*4);
  wq.forEach((t,b)=>{if(b>=st)(t==='e'?[0,2]:[0,1,2,3]).forEach(x=>b2.push([b*4+x,wd[b]]))});b1.full=b2.full=true;cnt(b1);cnt(b2);
  cur={id:'fill',t:'Fill-Generator',bpm,soft:.8,bars:[b1,b2]};sel=null;$('sheet').innerHTML=svgAll(cur.bars,(lv===1?'Ganzer Takt':'Achtel + 16tel')+(st?' ab Schlag '+(st+1):''),st*4);ctl();
@@ -267,14 +266,13 @@ function genAcc(){const p=AS[a6],gv=GV(),b1=[...gv,[0,'C']],b2=[];
  b1.full=b2.full=true;cnt(b1);cnt(b2);cur={id:'fill',t:'Fill-Generator',bpm,soft:.5,bars:[b1,b2]};sel=null;$('sheet').innerHTML=svgAll(cur.bars,'Akzente · '+{sg:'Singles',db:'Doubles',mx:'Gemischt'}[a6],0);ctl();
  const L=(q,o)=>b2.cnt[q*4+o];
  $('fd').textContent={sg:'Je Viertel ein Akzent',db:'Je Viertel zwei Akzente',mx:'Je Viertel ein oder zwei Akzente'}[a6]+', alle anderen Noten leise (Ghost). Nur Snare. Akzente auf: '+p.map((o,q)=>Array.isArray(o)?[...o].sort((x,y)=>x-y).map(x=>L(q,x)).join('-'):L(q,o)).join(' · ')+'. Takt 1 ist der Groove, Takt 2 ist der gelb markierte Fill.';$('gm').textContent='';chips()}
-function pickFill(i){rnd=null;s16=false;fi=i;dr=shuf(DRUMS);gen()}
 function rollFill(){const key=(r,d)=>r.map(e=>e.c.join()).join('|')+d.join(),old=rnd&&key(rnd,dr);let r,d;do{r=[0,1,2,3].map(()=>{const P=s16?P16:POOL;return P[Math.random()*P.length|0]});d=shuf(DRUMS)}while(key(r,d)===old);rnd=r;dr=d;gen()}
 function gen(){const gv=GV(),b1=[...gv,[0,'C']],st=(sb-1)*4,ev=[];
- for(let b=sb-1;b<4;b++)(rnd?rnd[b].c:POOL[fi*4+b].c).forEach(x=>ev.push([b*4+x,dr[b]]));
+ for(let b=sb-1;b<4;b++)rnd[b].c.forEach(x=>ev.push([b*4+x,dr[b]]));
  const b2=[...gv.filter(e=>e[0]<st),...ev];b1.full=b2.full=true;cnt(b1);cnt(b2);
- const lab=(rnd?'Zufalls-Fill':'Fill '+(fi+1))+(sb>1?' ab Schlag '+sb:'');
+ const lab='16tel Fill-in'+(sb>1?' ab Schlag '+sb:'');
  cur={id:'fill',t:'Fill-Generator',bpm,soft:.8,bars:[b1,b2]};sel=null;$('sheet').innerHTML=svgAll(cur.bars,lab,st);ctl();
- $('fd').textContent=(rnd?'Zufalls-Fill, je Schlag ein Viertel aus Fill '+rnd.map(e=>e.src+1).join(' · '):'Fill '+(fi+1)+': '+FILLS[fi].t)+'. Trommeln: '+dr.slice(sb-1).map(k=>DN[k]).join(' → ')+'. '+ENDT(st/4);$('gm').textContent='';chips()}
+ $('fd').textContent=(s16?'Nur Sechzehntel. ':'Je Viertel ein zufälliger 16tel-Rhythmus. ')+'Trommeln: '+dr.slice(sb-1).map(k=>DN[k]).join(' → ')+'. '+ENDT(st/4);$('gm').textContent='';chips()}
 const BQ=[["0K 0H 2H","0H 1K 2H","0H 2K 2H","0H 2H 3K","0K 0H 1K 2H","0H 1K 2K 2H","0H 2K 2H 3K","0K 0H 2H 3K","0K 0H 2K 2H","0H 1K 2H 3K"],["0S 0H 1K 2H","0S 0H 2K 2H","0S 0H 2H 3K","0S 0H 1K 2K 2H","0S 0H 2K 2H 3K","0S 0H 1K 2H 3K"],["0K 0H 2H","0H 1K 2H","0H 2K 2H","0H 2H 3K","0K 0H 1K 2H","0H 1K 2K 2H","0H 2K 2H 3K","0K 0H 2H 3K","0K 0H 2K 2H","0H 1K 2H 3K"],["0S 0H 1K 2H","0S 0H 2K 2H","0S 0H 2H 3K","0S 0H 1K 2K 2H","0S 0H 2K 2H 3K","0S 0H 1K 2H 3K"]];
 let lv=1;const BS={sg:null,db:null,mx:null};let b5='sg';
 const bqEv=(q,i)=>BQ[q][i].split(' ').map(t=>[q*4+ +t[0],t[1]]),bqK=(q,i)=>BQ[q][i].split(' ').filter(t=>t[1]==='K').length;
@@ -297,8 +295,8 @@ function lvl(n,f){stop();const L=LV[n-1],ph=!!L.ph,c=$('lv');c.innerHTML='';
  LV.forEach((x,i)=>{const b=document.createElement('button');b.className='tab';b.setAttribute('role','tab');b.setAttribute('aria-selected',i+1===n);b.setAttribute('aria-label',x.k+': '+x.t);b.innerHTML='<small>'+(i+1)+'</small><b>'+x.t+'</b>'+(x.ph?'<em>Noten folgen</em>':'');b.onclick=()=>lvl(i+1);c.append(b)});
  ['gen','tp','tk','sheet','vn'].forEach(i=>$(i).hidden=ph);$('lvph').hidden=!ph;
  $('d').textContent='';
- lv=n;$('wch').hidden=n!==1;$('ac6').hidden=n!==6;$('bd5').hidden=n!==5;[$('ocr'),$('och')].forEach(e=>e.hidden=n!==2);[$('sr'),$('sch')].forEach(e=>e.hidden=n!==2&&n!==3);[$('rh'),$('rr'),$('rch')].forEach(e=>e.hidden=n!==3);[$('gr3'),$('gch')].forEach(e=>e.hidden=n!==4);
- if(!ph&&cur.id==='fill'&&(f||cur.bars[1].length))n===6?(AS[a6]?genAcc():rollAcc()):n===5?(BS[b5]?genBd():rollBd()):n===4?(t3?gen3():roll3()):n===3?(rnd||f?gen():rollFill()):(WS[wk()]?genWhole():rollWhole());
+ lv=n;$('wch').hidden=n!==1;$('ac6').hidden=n!==6;$('bd5').hidden=n!==5;[$('ocr'),$('och')].forEach(e=>e.hidden=n!==2);[$('sr'),$('sch')].forEach(e=>e.hidden=n!==2&&n!==3);[$('rr'),$('rch')].forEach(e=>e.hidden=n!==3);[$('gr3'),$('gch')].forEach(e=>e.hidden=n!==4);
+ if(!ph&&cur.id==='fill'&&(f||cur.bars[1].length))n===6?(AS[a6]?genAcc():rollAcc()):n===5?(BS[b5]?genBd():rollBd()):n===4?(t3?gen3():roll3()):n===3?(rnd?gen():rollFill()):(WS[wk()]?genWhole():rollWhole());
  vwRow();if(ph){$('lvk').textContent=L.k;$('lvt').textContent=L.t;$('lvd').textContent=''}}
 function openGen(n){n=+n||1;pushV();stop();XS=29;$('kit').hidden=true;$('tk').hidden=false;simpleMode(false);$('sheet').className='paper';cur={id:'fill',bars:[[],[]]};$('home').hidden=true;$('ex').hidden=false;$('gen').hidden=false;$('dn').parentElement.hidden=true;$('vn').textContent='';$('t').textContent='Fill-Generator';
  $('d').textContent='';setBpm(80);$('lv').hidden=false;lvl(n,1);$('pos').textContent='';scrollTo(0,0)}
@@ -328,15 +326,15 @@ EX.push(
 const LEVELS=[{t:'Einstieg',ids:['theorie1','wechsel','rock','koord'],fg:[1]},{t:'Grundrhythmus-Variation',ids:['theorie0','grund'],fg:[2]},{t:'Viertel und Sechzehntel',ids:['theorie','viertel','s16'],fg:[3,4]},{t:'Weitere Übungen',k:'Zum Sortieren',fold:1,ids:['half','betonung','double','paradiddle','bd','nirvana','tomfill','combo3','paratoms']}];
 function cnt(b){const c={};b.forEach(([s])=>{const q=s>>2,o=s&3;c[s]=o===0?String(q+1):o===1?['ne','je','je','re'][q]:o===2?'+':'de'});b.cnt=c;return b}
 const THB=[[0,1,2,3],[0,2,3],[0,1,3],[0,1,2]],THC=[['1','ne','+','de'],['1','+','de'],['1','ne','de'],['1','ne','+']];
-const TH={id:'theorie',th:1,t:'Sechzehntel zählen',d:'',bpm:60,bars:THB.map((p,k)=>{const b=[],c={};for(let q=0;q<4;q++)p.forEach((o,j)=>{b.push([q*4+o,'S']);c[q*4+o]=k===0?(q===0?['1','ne','+','de']:q===1?['2','je','+','de']:q===2?['3','je','+','de']:['4','re','+','de'])[o]:j===0?String(q+1):THC[k][j]==='ne'?['ne','je','je','re'][q]:THC[k][j]});b.full=true;b.cnt=c;return b})};
+const TH={id:'theorie',th:1,t:'Sechzehntel zählen',d:'So zählst du Sechzehntel, auch mit Lücken.',bpm:60,bars:THB.map((p,k)=>{const b=[],c={};for(let q=0;q<4;q++)p.forEach((o,j)=>{b.push([q*4+o,'S']);c[q*4+o]=k===0?(q===0?['1','ne','+','de']:q===1?['2','je','+','de']:q===2?['3','je','+','de']:['4','re','+','de'])[o]:j===0?String(q+1):THC[k][j]==='ne'?['ne','je','je','re'][q]:THC[k][j]});b.full=true;b.cnt=c;return b})};
 const T3=k=>[0,1,2].map(j=>k*4+j*4/3);
-const TH0={id:'theorie0',simple:1,th:1,t:'Notenwerte zählen',d:'',bpm:60,bars:[
+const TH0={id:'theorie0',simple:1,th:1,t:'Notenwerte zählen',d:'So zählst du Viertel, Achtel, Triolen und Sechzehntel.',bpm:60,bars:[
  {l:'Viertel',p:[0,4,8,12],c:['1','2','3','4']},
  {l:'Achtel',p:[0,2,4,6,8,10,12,14],c:['1','+','2','+','3','+','4','+']},
  {l:'Achteltriolen',p:[0,1,2,3].flatMap(T3),c:['1','ner','lei','2','jer','lei','3','jer','lei','4','rer','lei'],tr:1},
  {l:'Sechzehntel',p:[...Array(16).keys()],c:['1','ne','+','de','2','je','+','de','3','je','+','de','4','re','+','de']}
 ].map(o=>{const b=o.p.map(s=>[s,'S']);b.lab=o.l;b.cnt=Object.fromEntries(o.p.map((s,i)=>[s,o.c[i]]));if(o.tr)b.tr=1;return b})};
-const TH1={id:'theorie1',th:1,kit:1,len:28,t:'Das Schlagzeug',d:'',bpm:60,bars:[(()=>{const o=[['S','Snare'],['h','High Tom'],['m','Low Tom'],['f','Floor Tom'],['K','Kick'],['H','Hi-Hat'],['C','Crash']],b=o.map(([k],i)=>[i*4,k]);b.lab=' ';b.ts=0;b.lbl=1;b.cnt=Object.fromEntries(o.map(([,n],i)=>[i*4,n]));return b})()]};
+const TH1={id:'theorie1',th:1,kit:1,len:28,t:'Das Schlagzeug',d:'Tippe eine Trommel an, um sie zu hören.',bpm:60,bars:[(()=>{const o=[['S','Snare'],['h','High Tom'],['m','Low Tom'],['f','Floor Tom'],['K','Kick'],['H','Hi-Hat'],['C','Crash']],b=o.map(([k],i)=>[i*4,k]);b.lab=' ';b.ts=0;b.lbl=1;b.cnt=Object.fromEntries(o.map(([,n],i)=>[i*4,n]));return b})()]};
 function flashK(k){const g=$('k-'+k);if(!g)return;g.classList.add('on');setTimeout(()=>g.classList.remove('on'),200)}
 let rcKit={},kitT;
 function kitHit(k,snd){if(snd){ctx=ctx||new (window.AudioContext||window.webkitAudioContext)();ctx.resume();noise=noise||nz();loadKit();hit(ctx.currentTime+.02,k,1)}flashK(k);
@@ -346,10 +344,10 @@ const FILL={id:'fill',t:'Fill-Generator',d:'Neue Fills per Zufall, mit Noten und
 let DONE=new Set();try{DONE=new Set(JSON.parse(localStorage.getItem('bb-done')||'[]'))}catch(x){}
 $('drm').onchange=()=>{if(!$('drm').checked)$('met').checked=true};
 $('dn').onchange=ev=>{ev.target.checked?DONE.add(cur.id):DONE.delete(cur.id);try{localStorage.setItem('bb-done',JSON.stringify([...DONE]))}catch(x){}};
-function renderHome(){const L=$('list');L.innerHTML='';let prev=1;{const f=document.createElement('button');f.className='item feat';f.innerHTML='<div><b>Fill-Generator</b></div><i>4/4</i>';f.onclick=()=>openGen();L.append(f)}
+function renderHome(){const L=$('list');L.innerHTML='';{const f=document.createElement('button');f.className='item feat';f.innerHTML='<div><b>Fill-Generator</b></div><i>4/4</i>';f.onclick=()=>openGen();L.append(f)}
 
- LEVELS.forEach((lv,i)=>{const it=lv.ids.map(id=>id==='fill'?FILL:[...EX,TH1,TH0,TH].find(e=>e.id===id)),pr=it.filter(e=>!e.th),dn=pr.filter(e=>DONE.has(e.id)).length,ok=prev>=.5;prev=dn/pr.length;
-  const s=document.createElement(lv.fold?'details':'section');s.className='lvl'+(ok?'':' locked');
+ LEVELS.forEach((lv,i)=>{const it=lv.ids.map(id=>id==='fill'?FILL:[...EX,TH1,TH0,TH].find(e=>e.id===id)),pr=it.filter(e=>!e.th),dn=pr.filter(e=>DONE.has(e.id)).length;
+  const s=document.createElement(lv.fold?'details':'section');s.className='lvl';
   {const H=`<div class="lh"><div><small>${lv.k||'Level '+(i+1)}</small><h2>${lv.t}</h2></div><span>${dn}/${pr.length}</span></div><div class="bar"><i style="width:${dn/pr.length*100}%"></i></div>`;s.innerHTML=lv.fold?`<summary>${H}</summary>`:H}
   it.forEach(e=>{const b=document.createElement('button');b.className='item'+(e.th?' th':'');b.innerHTML=`<span class="ck${e.th?' no':DONE.has(e.id)?' on':''}" aria-hidden="true">${DONE.has(e.id)?'✓':''}</span><div><b>${e.t}</b></div><i>${e.bars?(e.len?'':'4/4 · ')+e.bars.length+(e.bars.length>1?' Takte':' Takt'):'4/4 · Generator'}</i>`;b.onclick=()=>e.id==='fill'?openGen():open(e);s.append(b)});
   (lv.fg||[]).forEach(n=>{const b=document.createElement('button');b.className='item rec';b.innerHTML=`<div><small>Empfehlung · Fill-Generator</small><b>Level ${n}: ${LV[n-1].t}</b></div><i>›</i>`;b.onclick=()=>openGen(n);s.append(b)});
