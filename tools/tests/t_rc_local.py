@@ -39,7 +39,7 @@ with sync_playwright() as p:
         chk(f'Gen L{lvn}: Neuer Fill während Spielen -> TV spielt weiter + identisch',tv.evaluate('playing') and sh(tv)==sh(rc))
         rc.click('#play');rc.wait_for_timeout(700);rc.evaluate("goHome()");rc.wait_for_timeout(600)
     # Takt-Auswahl während Spielen
-    rc.evaluate("open(EX.find(e=>e.id==='foot'))");rc.wait_for_timeout(600);rc.click('#play');rc.wait_for_timeout(600)
+    rc.evaluate("open(EX.find(e=>e.id==='bd'))");rc.wait_for_timeout(600);rc.click('#play');rc.wait_for_timeout(600)
     rc.click('#chips .chip:nth-child(4)');rc.wait_for_timeout(900);chk('Takt-Auswahl auf TV',tv.evaluate('sel')==2)
     
     for _ in range(60):
