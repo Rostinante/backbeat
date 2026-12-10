@@ -6,11 +6,11 @@
 
 Noten mit Zählzeiten · Metronom & Drum-Sound · Fill-Generator · komplett offline
 
-![Status: Alpha](https://img.shields.io/badge/Status-Alpha_0.1-orange)
+![Status: Beta](https://img.shields.io/badge/Status-Beta_0.2-blue)
 
 [**⬇️ APK herunterladen**](../../releases/download/latest/Backbeat.apk) &nbsp;·&nbsp; [Alle Releases](../../releases)
 
-> ⚠️ **Alpha-Version:** Die App wird noch getestet. Fehler und Änderungen sind zu erwarten.
+> ℹ️ **Beta-Version:** Die App läuft auf Handy und Fernseher (Fire Stick). Kleine Fehler und Änderungen sind noch möglich.
 
 </div>
 

@@ -13,7 +13,7 @@ android {
         // Versionsnummer zählt bei jedem GitHub-Bau automatisch hoch
         versionCode = System.getenv("GITHUB_RUN_NUMBER")?.toIntOrNull() ?: 1
         // Alpha -> Beta -> 1.0: hier anpassen
-        versionName = "0.1.0-alpha"
+        versionName = "0.2.0-beta"
     }
     signingConfigs {
         // Fester Schlüssel: jede APK hat dieselbe Signatur, die App lässt sich also einfach überschreiben

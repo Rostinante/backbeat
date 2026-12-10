@@ -15,6 +15,6 @@ Die Netlify-ZIP (Seite `backbeat-drums.netlify.app`, manueller Upload) nur auf W
 ## Wichtig
 - Antworten auf Deutsch, kurz.
 - Samples (`samples.js`) sind generiert (`tools/mk_samples.py`), Lizenz CC BY 4.0 (MuldjordKit), Namensnennung auf der Startseite und im README beibehalten.
-- Android-/Kotlin-Teil ist nie auf einem echten Gerät getestet; Ton am Fire Stick ungeprüft.
+- Android-/Kotlin-Teil am Fire Stick (TV) am 2026-12-09 grundlegend erfolgreich getestet; seitdem Beta (`0.2.0-beta`).
 - `app/debug.keystore` bleibt fest, sonst lassen sich Updates nicht installieren.
 - Relay: lokal (App-Server `/poll`, `/send`) → sonst ntfy.sh.
