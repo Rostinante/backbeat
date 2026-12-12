@@ -298,7 +298,7 @@ function lvl(n,f){stop();const L=LV[n-1],ph=!!L.ph,c=$('lv');c.innerHTML='';
  lv=n;$('wch').hidden=n!==1;$('ac6').hidden=n!==6;$('bd5').hidden=n!==5;[$('ocr'),$('och')].forEach(e=>e.hidden=n!==2);[$('sr'),$('sch')].forEach(e=>e.hidden=n!==2&&n!==3);[$('rr'),$('rch')].forEach(e=>e.hidden=n!==3);[$('gr3'),$('gch')].forEach(e=>e.hidden=n!==4);
  if(!ph&&cur.id==='fill'&&(f||cur.bars[1].length))n===6?(AS[a6]?genAcc():rollAcc()):n===5?(BS[b5]?genBd():rollBd()):n===4?(t3?gen3():roll3()):n===3?(rnd?gen():rollFill()):(WS[wk()]?genWhole():rollWhole());
  vwRow();if(ph){$('lvk').textContent=L.k;$('lvt').textContent=L.t;$('lvd').textContent=''}}
-function openGen(n){n=+n||1;pushV();stop();XS=29;$('kit').hidden=true;$('tk').hidden=false;simpleMode(false);$('sheet').className='paper';cur={id:'fill',bars:[[],[]]};$('home').hidden=true;$('ex').hidden=false;$('gen').hidden=false;$('dn').parentElement.hidden=true;$('vn').textContent='';$('t').textContent='Fill-Generator';
+function openGen(n){n=+n||1;pushV();stop();XS=29;$('kit').hidden=true;$('tk').hidden=false;simpleMode(false);$('sheet').className='paper';$('sheet').style.maxHeight='';cur={id:'fill',bars:[[],[]]};$('home').hidden=true;$('ex').hidden=false;$('gen').hidden=false;$('dn').parentElement.hidden=true;$('vn').textContent='';$('t').textContent='Fill-Generator';
  $('d').textContent='';setBpm(80);$('lv').hidden=false;lvl(n,1);$('pos').textContent='';scrollTo(0,0)}
 $('newf').onclick=()=>lv===6?rollAcc():lv===5?rollBd():lv===4?roll3():lv===3?rollFill():rollWhole();
 let view='own';
@@ -432,7 +432,7 @@ if(MODE==='tv'){
  function fit(){const sh=$('sheet');if($('ex').hidden||sh.hidden)return;const lim=innerHeight-48,bt=()=>sh.getBoundingClientRect().bottom,svs=sh.querySelectorAll(':scope>svg'),kv=document.querySelector('#kit svg');
   if(kv)kv.style.maxHeight=$('kit').hidden?'':Math.round(innerHeight*.38)+'px';
   if(sh.classList.contains('stk'))fitStk(lim);
-  else if(svs[0]){const v=svs[0];sh.style.gridTemplateColumns='';v.style.maxHeight='3000px';if(bt()>lim){let lo=120,hi=3000;for(let i=0;i<14;i++){const m=(lo+hi)/2;v.style.maxHeight=m+'px';bt()<=lim?lo=m:hi=m}v.style.maxHeight=lo+'px'}}
+  else if(svs[0]){const v=svs[0];sh.style.gridTemplateColumns='';sh.style.maxHeight='';v.style.maxHeight='3000px';if(bt()>lim){let lo=120,hi=3000;for(let i=0;i<14;i++){const m=(lo+hi)/2;v.style.maxHeight=m+'px';bt()<=lim?lo=m:hi=m}v.style.maxHeight=lo+'px'}}
   scrollTo(0,0)}
  addEventListener('resize',()=>{zoom();fit()});
  let last2,lastKk;
