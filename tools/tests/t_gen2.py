@@ -18,15 +18,15 @@ with sync_playwright() as p:
             ok&=all((x[0],x[1]) in allowed for x in q) and len({x[2] for x in q})==len(q)
             if mixed and len(q)>=2:ok&={x[0] for x in q}=={2,4}
         chk(name,ok)
-    chk('L1 Achtel/16tel sichtbar',pg.evaluate("!$('wch').hidden"))
+    chk('L1 Achtel/16tel sichtbar',pg.evaluate("!$('wcr').hidden"))
     run('L1 Achtel',{(2,1)},False)
     pg.evaluate("[...document.querySelectorAll('#wch .chip')][1].click()");run('L1 16tel',{(4,1)},False)
-    pg.evaluate("lvl(2)");chk('L2 ohne wch',pg.evaluate("$('wch').hidden"));run('L2 gemischt',{(2,1),(4,1)},True)
+    pg.evaluate("lvl(2)");chk('L2 ohne wch',pg.evaluate("$('wcr').hidden"));run('L2 gemischt',{(2,1),(4,1)},True)
     for s in [2,3]:
         pg.evaluate(f"[...document.querySelectorAll('#sch .chip')][{s-1}].click()");chk(f'L2 ab Schlag {s} direkt gemischt',{x[0] for x in Q(s-1)}=={2,4})
         run(f'L2 ab Schlag {s} immer gemischt',{(2,1),(4,1)},True,s-1,40)
     pg.evaluate("lvl(3)");chk('L3 ohne Fill-Vorlagen',pg.evaluate("!document.getElementById('rh')&&!document.getElementById('fch')"))
-    chk('L3 Reihen',pg.evaluate("['sr','rr'].every(i=>!$(i).hidden)&&$('wch').hidden"))
+    chk('L3 Reihen',pg.evaluate("['sr','rr','flr'].every(i=>!$(i).hidden)&&$('wcr').hidden"))
     pg.evaluate("[...document.querySelectorAll('#sch .chip')][0].click()");k=pg.evaluate("JSON.stringify(cur.bars[1])");pg.evaluate("lvl(1);lvl(3)")
     chk('L3 Fill bleibt beim Levelwechsel',k==pg.evaluate("JSON.stringify(cur.bars[1])"))
     pg.evaluate("[...document.querySelectorAll('#rch .chip')][1].click()");ok=True

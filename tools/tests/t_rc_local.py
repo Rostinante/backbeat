@@ -30,9 +30,11 @@ with sync_playwright() as p:
         chk(f'Übung {i}: x={x1}->{x2} Bild/Titel gleich={same} Tempo={bp} spielt={play} Playhead bewegt={x1!=x2} stoppt={stopped}',same and bp and play and x1!=x2 and stopped)
         rc.evaluate("goHome()");rc.wait_for_timeout(700)
     # Generator, alle Level, mehrfach würfeln
-    for lvn in (1,2,3,4,5,6):
+    for lvn in (1,2,3,4,4.5,5,6,7):
         rc.evaluate("openGen()");rc.wait_for_timeout(400)
-        if lvn>1:rc.evaluate(f"lvl({lvn})")
+        if lvn>1:rc.evaluate(f"lvl({int(lvn)})")
+        if lvn==4:rc.evaluate("$('g3c').children[0].click()")
+        if lvn==4.5:rc.evaluate("$('g3c').children[1].click()")
         for k in range(4):
             rc.click('#newf');rc.wait_for_timeout(700);chk(f'Gen L{lvn} #{k} identisch',sh(tv)==sh(rc))
         rc.click('#play');rc.wait_for_timeout(800);rc.click('#newf');rc.wait_for_timeout(1000)
@@ -40,7 +42,7 @@ with sync_playwright() as p:
         rc.click('#play');rc.wait_for_timeout(700);rc.evaluate("goHome()");rc.wait_for_timeout(600)
     # Takt-Auswahl während Spielen
     rc.evaluate("open(EX.find(e=>e.id==='bd'))");rc.wait_for_timeout(600);rc.click('#play');rc.wait_for_timeout(600)
-    rc.click('#chips .chip:nth-child(4)');rc.wait_for_timeout(900);chk('Takt-Auswahl auf TV',tv.evaluate('sel')==2)
+    rc.click('#bs2');rc.wait_for_timeout(900);chk('Takt antippen auf TV',tv.evaluate('sel')==2 and tv.evaluate("$('bs2').classList.contains('sel')"))
     
     for _ in range(60):
         if tv.evaluate(PH) is not None:break

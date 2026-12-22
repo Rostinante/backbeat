@@ -1,5 +1,5 @@
 from playwright.sync_api import sync_playwright
-# Fill-Generator Level 6 (Akzente): Singles, Doubles, Gemischt + Spitzenpegel Akzent/Ghost
+# Fill-Generator Level 6 (Akzente, ohne Groove): Singles, Doubles, Gemischt + Spitzenpegel Akzent/Ghost
 bad=[]
 def chk(n,c):
     print(('OK  ' if c else 'FAIL'),n)
@@ -13,7 +13,7 @@ with sync_playwright() as p:
     for i,(mode,want) in enumerate((('sg',{1}),('db',{2}),('mx',{1,2}))):
         pg.evaluate(f"[...document.querySelectorAll('#ac6 .chip')][{i}].click()");ok=True
         for _ in range(12):
-            pg.evaluate("$('newf').click()");b2=pg.evaluate("cur.bars[1]")
+            pg.evaluate("$('newf').click()");b2=pg.evaluate("cur.bars[0]")
             ok&=len(b2)==16 and all(e[1]=='S' for e in b2)
             n=[sum(1 for e in b2 if e[0]>>2==q and e[2]) for q in range(4)];g=[sum(1 for e in b2 if e[0]>>2==q and e[3]) for q in range(4)]
             ok&=all(n[q]+g[q]==4 for q in range(4)) and (set(n)==want if mode=='mx' else set(n)<=want)
